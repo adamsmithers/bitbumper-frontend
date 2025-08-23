@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="64" viewBox="0 0 256 64">
+  <rect width="256" height="64" rx="12" fill="#000"/>
+  <g transform="translate(16,12)">
+    <rect x="0" y="0" width="40" height="40" rx="8" fill="#111" stroke="#6D28D9" stroke-width="2"/>
+    <path d="M10 28h10a8 8 0 0 0 0-16H10v16zm0 0v10h14a6 6 0 0 0 0-12" fill="#fff"/>
+  </g>
+  <text x="72" y="40" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial" font-size="24" fill="#fff">The Bit Bumper</text>
+</svg>

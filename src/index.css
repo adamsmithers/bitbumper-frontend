@@ -1,0 +1,112 @@
+@import url("https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --bb-bg0:#0b0b0c;
+  --bb-bg1:#0f1115;
+  --bb-card:#0f131a;
+  --bb-text:#e8edf4;
+  --bb-muted:#cfd8e3;
+  --bb-accent:#8ab4ff;
+}
+
+html,body,#root{height:100%}
+body{
+  background:linear-gradient(180deg,var(--bb-bg0) 0%,var(--bb-bg1) 100%);
+  color:var(--bb-text);
+  font-family:"PT Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";
+}
+
+/* hide stray legacy elements that appear above the app */
+body > a[href="/"], body > a[href="/rebroadcast"], body > a[href="/providers"]{display:none!important}
+body > img[src="/brand/logo-mark.svg"]{display:none!important}
+
+/* navbar */
+.bb-nav .brand .name{font-weight:700;letter-spacing:.2px;color:#e8edf4}
+.bb-nav .links{display:flex;align-items:center;gap:18px}
+.bb-nav .links a{color:#aab3c2;text-decoration:none;font-size:14px}
+.bb-nav .links a.active{color:#f5f7fb;font-weight:600}
+.bb-nav .links a:hover{color:#dfe6f3}
+
+/* page layout */
+.bb-page{min-height:100vh}
+.bb-wrap{max-width:720px;margin:0 auto;padding:56px 20px}
+.bb-hero{display:flex;align-items:center;gap:14px;margin:0 auto 18px;justify-content:center}
+.bb-hero .logo{width:36px;height:36px;border-radius:12px}
+.bb-hero h1{color:#f5f7fb;font-size:26px;font-weight:700;letter-spacing:.2px}
+.bb-sub{color:#aab4c3;margin:8px 0 16px;text-align:center}
+
+/* cards/tables */
+.bb-card{background:var(--bb-card);border:1px solid rgba(255,255,255,.06);border-radius:16px;box-shadow:0 1px 0 rgba(255,255,255,.04),0 12px 40px rgba(0,0,0,.45)}
+.bb-card thead th{color:var(--bb-muted);font-weight:700}
+.bb-card tbody td{color:var(--bb-text)}
+.bb-card a{color:var(--bb-accent);text-decoration:underline}
+.bb-card a:hover{color:#c7d7ff}
+
+/* provider statuses */
+.status-ok{color:#22c55e !important;font-weight:700}
+.status-fail{color:#ef4444 !important;font-weight:700}
+.status-wait{color:#9ca3af !important}
+
+/* header container centering */
+header, .bb-header, .bb-nav{display:flex;justify-content:center}
+header .inner, .bb-container{width:100%;max-width:1100px;display:flex;align-items:center;gap:16px;padding:10px 16px}
+header .brand, .bb-nav .brand{display:flex;align-items:center;gap:8px;margin-right:auto}
+header .brand img, .bb-nav .brand img{width:28px;height:28px;border-radius:9px}
+header nav, .bb-nav .links{margin-left:auto;display:flex;gap:22px}
+
+/* --- rebroadcast form polish --- */
+.bb-wrap .bb-card form{display:flex;flex-direction:column;gap:12px}
+.bb-card .field{display:flex;align-items:center;gap:10px}
+.bb-card input[type="text"],
+.bb-card input[type="search"],
+.bb-card textarea{
+  width:100%;
+  padding:10px 12px;
+  border-radius:8px;
+  background:#0e131a;
+  border:1px solid rgba(255,255,255,.08);
+  color:var(--bb-text);
+  outline:none;
+}
+.bb-card input::placeholder{color:#8a94a6}
+.bb-card button{
+  width:100%;
+  padding:10px 14px;
+  border-radius:8px;
+  background:#304b8a;
+  color:#fff;
+  font-weight:700;
+  border:1px solid rgba(255,255,255,.08);
+}
+.bb-card button:disabled{opacity:.6;cursor:not-allowed}
+@media(min-width:640px){
+  .bb-card .actions{display:flex;gap:10px}
+  .bb-card button{width:auto;min-width:160px}
+}
+
+/* toggle pill for TXID/RAW HEX */
+.bb-toggle{display:inline-flex;align-items:center;background:#11161d;border-radius:999px;padding:3px}
+.bb-toggle button{border-radius:999px;padding:4px 10px;font-size:12px;color:#aab3c2;border:none;background:transparent}
+.bb-toggle button.active{background:#e8edf4;color:#0b0b0c;font-weight:700}
+
+/* --- toggle + form polish --- */
+.bb-toggle{display:inline-flex;gap:6px;background:#0e1420;border:1px solid rgba(255,255,255,.08);padding:4px;border-radius:9999px}
+.bb-toggle button{min-width:82px;padding:6px 12px;border-radius:9999px;font-size:12px;letter-spacing:.3px;color:#aab3c2;background:transparent;border:none;cursor:pointer}
+.bb-toggle button.active{background:#354469;color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.06) inset}
+
+.bb-card form input,
+.bb-card form textarea{width:100%;background:#0e131b;border:1px solid rgba(255,255,255,.08);color:#e8edf4;border-radius:8px;padding:10px 12px}
+.bb-card form input{height:40px}
+.bb-card form textarea{height:120px;resize:none}
+
+.bb-card form .actions button{width:100%;height:38px;background:#2f4276;border:1px solid rgba(255,255,255,.08);color:#e8edf4;border-radius:8px}
+.bb-card form .actions button:hover{background:#3a4f90}
+.bb-shadow{box-shadow:0 1px 1px rgba(255,255,255,.04),0 12px 32px rgba(0,0,0,.45)}
+.bb-toggle{display:inline-flex;gap:4px;border-radius:9999px;border:1px solid rgba(255,255,255,.15);background:rgba(17,24,39,.6);padding:3px;box-shadow:0 1px 1px rgba(255,255,255,.04),0 8px 24px rgba(0,0,0,.35)}
+.bb-toggle button{border-radius:9999px;font-weight:700;font-size:11px;line-height:1;padding:7px 14px;transition:all .15s ease}
+.bb-toggle .on{background:#ffffff;color:#0b0b0c}
+.bb-toggle .off{color:#cbd5e1}
+.bb-field{width:100%;height:112px;resize:none;border-radius:8px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1);padding:10px;font-size:14px}
